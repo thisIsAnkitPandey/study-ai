@@ -1,0 +1,246 @@
+# Revision — Quizzes & Interview Questions
+
+How to revise: read the question, **answer out loud first**, then click to reveal the answer.
+(The ▶ arrows open on GitHub and in VS Code's Markdown preview: `Ctrl+Shift+V`.)
+
+---
+
+## P1 — CLI chatbot
+
+### My quiz — ✅ 5/5
+
+<details><summary>1. Where was the chat's "memory" stored, and why there?</summary>
+
+In **my program's `messages` list**, not in the model, because the model is stateless. The list is resent every turn.
+</details>
+
+<details><summary>2. Why do the tokens grow every turn? Name two problems.</summary>
+
+The whole history is resent every turn. Problems: **cost goes up**, and **the context limit fills up**. (A third: it gets **slower**, because there's more to read before answering.)
+</details>
+
+<details><summary>3. Trade-off of keeping only the last 6 messages? Better approach?</summary>
+
+Cheaper, but older facts are lost (e.g. the user's name from message 1). Better: **summarise the old messages** and keep the summary. (Built in P20; long-term memory in AG5.)
+</details>
+
+<details><summary>4. What does the system message do, and why keep it when trimming?</summary>
+
+It sets the personality and rules. If it's trimmed, the model forgets its role (the comedian becomes a plain assistant). Keep it as `messages[0]`, and don't duplicate it (my bug catch: `messages[1:][-6:]`).
+</details>
+
+<details><summary>5. What does stream=True change? Is the full answer faster?</summary>
+
+It shows words as they are generated, so it **feels** faster (lower time to first token). The full answer is **not** faster overall.
+</details>
+
+### Interview questions
+
+<details><summary>What does it mean that an LLM is "stateless"?</summary>
+
+It remembers nothing between calls. Every request must include everything the model should know: the system prompt plus the whole conversation so far. "Memory" in a chatbot is just your app resending the history.
+</details>
+
+<details><summary>What are the message roles (system / user / assistant)?</summary>
+
+- **system**: instructions and personality ("You are a helpful support agent…"). Usually first.
+- **user**: what the person typed.
+- **assistant**: what the model replied earlier. Sending these back lets the model see its own previous answers.
+</details>
+
+<details><summary>What is a context window?</summary>
+
+The maximum number of tokens the model can read in one request (input + output). If the conversation is longer, you must trim, summarise, or retrieve only the relevant parts.
+</details>
+
+<details><summary>How do you handle a conversation that grows too long?</summary>
+
+1. **Sliding window**: keep the system prompt + the last N messages (simple, but forgets old facts).
+2. **Summarisation**: replace old messages with a short summary.
+3. **Retrieval / long-term memory**: store facts and fetch only the relevant ones when needed.
+</details>
+
+<details><summary>Why use streaming? Does it make the model faster?</summary>
+
+It doesn't make the full answer faster. It shows tokens as they are generated, so the user sees the first words almost immediately (lower **time to first token**). The app feels much faster even though the total time is the same.
+</details>
+
+---
+
+## A1 — Python + NumPy (semantic search from scratch)
+
+### My quiz — ✅ 3/3
+
+<details><summary>1. Why cosine similarity instead of the plain dot product for embeddings?</summary>
+
+The dot product grows with bigger numbers; cosine divides by the lengths, so it only checks **direction** (meaning). tea vs strong_tea: dot 70, cosine 1.0.
+</details>
+
+<details><summary>2. "My car needs new tyres" scored 0.40 against a drinks question. How do you read the scores?</summary>
+
+Compare the scores with each other; the highest wins. Each model has its own range, so test any cut-off on your own data first.
+</details>
+
+<details><summary>3. 1,000 vectors × 768 numbers, one question. Shapes? Why @?</summary>
+
+`(1000, 768) @ (768,)` → `(1000,)`, one score per document. `@` is much faster than a Python loop. It gives **dot products**; normalise the vectors to length 1 first and they equal cosine (Ollama embeddings are already normalised).
+</details>
+
+### Interview questions
+
+<details><summary>What is an embedding?</summary>
+
+A list of numbers (a vector) that represents the meaning of a text. Texts with similar meaning get vectors pointing in similar directions. Example: nomic-embed-text produces 768 numbers per text.
+</details>
+
+<details><summary>Why not just use keyword search?</summary>
+
+Keywords break on synonyms, spelling, and capitals ("hot drink" never matched "tea"). Embeddings match by meaning. In practice, many systems combine both ("hybrid search", P18).
+</details>
+
+<details><summary>What is cosine similarity? What range does it have?</summary>
+
+dot(a, b) / (|a| × |b|). From -1 (opposite) through 0 (unrelated) to 1 (same direction). It ignores vector length and compares only direction.
+</details>
+
+<details><summary>How do dot product, cosine and @ relate? Can dot and cosine rank things differently?</summary>
+
+Cosine = dot ÷ (length × length). Normalise the vectors (length 1) and dot = cosine. `@` = a dot product with every row at once, so **normalise + @ = cosine with every document at once**. Yes, the rankings can differ: vs hot_chocolate, dot ranked coffee (35) above milkshake (25), but cosine ranked milkshake (0.700) above coffee (0.686), because coffee's numbers were simply bigger.
+</details>
+
+<details><summary>What does normalising a vector mean, and why do it?</summary>
+
+Dividing it by its length so its length becomes 1. Then dot product = cosine, so you can compare against millions of vectors with one fast matrix multiply. Vector databases usually do this.
+</details>
+
+<details><summary>Can you compare embeddings from two different models?</summary>
+
+No. They have different lengths (shape error), and even with the same length, each model's numbers mean different things. Always embed the documents and the question with the **same** model.
+</details>
+
+<details><summary>How does semantic search work, step by step?</summary>
+
+1. Embed every document (once) and store the vectors.
+2. Embed the question with the same model.
+3. Compute similarity (cosine / dot on normalised vectors) with every document.
+4. Return the top-scoring ones. (RAG then passes them to an LLM to answer.)
+</details>
+
+<details><summary>What is broadcasting in NumPy?</summary>
+
+NumPy stretches a smaller array (or a single number) to match a bigger one, e.g. `[1,2,3] * 2` → `[2,4,6]`. If the shapes can't be matched (e.g. (4,) and (3,)), you get a "could not be broadcast" error.
+</details>
+
+---
+
+## P2 — Parameters playground
+
+### My quiz — ✅ 4/4
+
+<details><summary>1. Temperature for extracting name/email/phone into JSON?</summary>
+
+**0.** The model always picks its most likely token, so the output is consistent and there are no random extra words to break the JSON. Note: consistent ≠ correct. If the top guess is wrong, it's wrong every time.
+</details>
+
+<details><summary>2. num_predict=50 and the answer looks complete. How do you know for sure?</summary>
+
+Check `done_reason`: `"stop"` = finished on its own, `"length"` = hit the limit and was cut off (even if it looks complete).
+</details>
+
+<details><summary>3. A user reports a strange answer (temperature 0.8). What do you need to reproduce it?</summary>
+
+The **seed**, the settings (temperature, top_p, …), the **model name/version**, and the **whole message history** (not just the last prompt, because the model is stateless).
+</details>
+
+<details><summary>4. Input tokens keep growing in a long chat even though the questions are short. Why, and one fix?</summary>
+
+The whole history is resent every turn, so you pay for it again each time. Fix: sliding window (or summarise old messages).
+</details>
+
+### Interview questions
+
+<details><summary>What is temperature? What do 0, 1 and 2 do?</summary>
+
+Scores are divided by the temperature before being turned into chances.
+- **0**: no randomness, always the top token (greedy).
+- **1**: the model's natural chances, unchanged.
+- **Below 1**: sharper (the top token wins more). **Above 1**: flatter (unlikely tokens get more chance).
+</details>
+
+<details><summary>Temperature vs top_p — what's the difference? Which would you tune?</summary>
+
+- **Temperature** reshapes the chances (makes the gaps bigger or smaller).
+- **top_p** removes tokens: it keeps the top ones until their chances add up to p.
+
+Usually tune **one** (normally temperature) and leave the other at its default.
+</details>
+
+<details><summary>What's the difference between top_k and top_p?</summary>
+
+- **top_k** keeps a fixed number of tokens (e.g. the top 40).
+- **top_p** keeps as many as needed to reach probability p, so it adapts: few tokens when the model is sure, many when it's unsure.
+</details>
+
+<details><summary>What is greedy decoding vs sampling?</summary>
+
+- **Greedy**: always pick the single most likely token (temperature 0). Repeatable, but can be dull or repetitive.
+- **Sampling**: pick randomly according to the chances. More varied and creative.
+</details>
+
+<details><summary>Which temperature for: JSON extraction / support bot / brainstorming?</summary>
+
+- Extraction, classification, tool calls, code: **0–0.2**
+- Chatbot / customer support: **~0.3–0.7**
+- Brainstorming / creative writing: **~0.8–1.2**
+</details>
+
+<details><summary>Does temperature 0 prevent hallucinations?</summary>
+
+No. It only makes the answer **consistent**. If the model's most likely answer is wrong, you get the same wrong answer every time. Fix hallucinations with better context (RAG), better prompts, or validation.
+</details>
+
+<details><summary>Is temperature 0 always 100% deterministic?</summary>
+
+Usually, but not guaranteed. Different hardware, batching on the server, or model updates can cause small differences. For tests, pin the model version and also set a seed where supported.
+</details>
+
+<details><summary>What is a seed and when would you use one?</summary>
+
+The starting point of the random number generator. The same seed + same model + same settings + same input gives the same "random" output. Use it for tests/evals (so only your change affects results), debugging, and repeatable demos.
+</details>
+
+<details><summary>What is a token? Why does it matter?</summary>
+
+A piece of text: a word, part of a word, or punctuation (~¾ of an English word on average). Context limits, speed, and **cost** are all measured in tokens, not words.
+</details>
+
+<details><summary>How do LLM APIs charge? Why is output more expensive?</summary>
+
+Per token, with separate prices for **input** and **output**. Output is pricier because it's generated one token at a time (a full model step per token), while input is read all at once. Reasoning models' hidden "thinking" is billed as output too.
+</details>
+
+<details><summary>How would you estimate the monthly cost of a chatbot?</summary>
+
+(avg input tokens × input price + avg output tokens × output price) × messages per user per day × users × 30. Remember that input includes the resent history and system prompt, so it grows during a conversation.
+</details>
+
+<details><summary>How do you reduce LLM cost?</summary>
+
+Trim or summarise history, shorter system prompts, cap output with max tokens, prompt caching (repeated prefixes are cheaper), use a smaller/cheaper model for easy tasks, and cache answers to repeated questions.
+</details>
+
+<details><summary>What do max tokens (num_predict) and stop sequences do?</summary>
+
+- **Max tokens** limits output length. If it's hit, the answer is cut off (`done_reason`/`finish_reason` = "length").
+- **Stop sequences** end the output as soon as the model is about to write a given text (e.g. `"\n"` for one line).
+</details>
+
+<details><summary>Your JSON output is sometimes broken. What could be wrong?</summary>
+
+It may be **cut off** by max tokens (check the finish reason and raise the limit), temperature may be too high (set 0), or the model just isn't following the format. Use structured output / JSON mode, validate with Pydantic, and retry on failure (→ P3).
+</details>
+
+<details><summary>Why did an 8-word prompt use 39 input tokens?</summary>
+
+The chat template adds hidden text: role markers (like `<|im_start|>user`) and, for some models, a default system prompt. All of it counts as input tokens.
+</details>

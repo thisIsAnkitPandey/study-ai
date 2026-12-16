@@ -1,0 +1,73 @@
+# Learning Journal
+
+> **Current position:** Week 1 done early (Day 1!) · P1 ✅ 5/5 · P2 ✅ 4/4 · A1 NumPy ✅ 3/3. Revision file: `REVISION.md`.
+> **Pending:** setup (personal GitHub repo, save 10 job posts) · commit p01-chatbot, p02-parameters, a1-numpy, REVISION.md.
+> **Next:** Week 2 — P3 structured extractor (Pydantic) · EH eval harness · A1 Pandas + Matplotlib. Tiny files, one idea each.
+> **Setup:** Python 3.12 venv at `.venv/` (all projects in Python). Log hours per session to compare with the ~3 h/day plan.
+> **Last updated:** 2026-12-16
+
+---
+
+## How to use this journal
+- One short entry per session (newest at the bottom).
+- Each entry: **what I built · what I learned · problems I hit · questions I can now answer · next step**.
+- Update the "Current position" box at the top every time.
+
+---
+
+## 2026-12-16 — Week 1, Day 1: P1 CLI chatbot
+
+**Built:** `p01-chatbot/chat.py` — streaming chatbot with memory; added `/clear`, `/tokens`, `/quit`, comedian personality, sliding window (system + last N).
+
+**Learned:**
+- The model is stateless; memory = the `messages` list resent every turn.
+- Tokens read grow every turn (39 → 76 → 97 in 3 turns).
+- Removing the assistant replies made the model act like the chat just started — it needs the full user/assistant back-and-forth, not just the facts.
+- Sliding window caps cost but forgets old facts (fix later: summarisation P20, long-term memory AG5).
+
+**Problems hit:**
+- `/clear` reset to the wrong personality (prompt written in two places) → fixed with a `SYSTEM_PROMPT` constant.
+- Spotted a bug in the tutor's code: `[messages[0]] + messages[-6:]` duplicates the system message when the chat is short → `messages[1:][-6:]`. Lesson: test edge cases.
+
+**Questions I can now answer (quiz 5/5, done later the same day):** where memory lives (my `messages` list, since the model is stateless) · why tokens grow (history resent → cost, context limit, slower) · sliding-window trade-off (cheaper but forgets; better: summarise old messages) · system message (sets role; keep it when trimming) · streaming (feels faster, total time is the same). Full answers in `REVISION.md`.
+
+**Next:** P2 parameters playground.
+
+## 2026-12-16 — Week 1, Day 1 (cont.): P2 parameters playground
+
+**Built:** `p02-parameters/` — six tiny scripts, one setting each: `1_temperature`, `2_seed`, `3_top_p`, `4_num_predict`, `5_stop`, `6_tokens`. (Started as one big file; split up because one file with 5 experiments felt overwhelming. Tiny files work much better for me.)
+
+**Learned:**
+- The word-picking loop: scores → temperature → top_k/top_p filter → random number from the seed picks a word → repeat until end token / stop / num_predict.
+- Temperature 1 = the model's natural odds; below 1 sharper, above 1 flatter. It only matters when the model is unsure. "Canberra" survived temperature 4 because default top_k=40 / top_p=0.9 had already removed every other word; with the filters off, temperature 4 = multilingual nonsense.
+- top_k keeps a fixed number of words; top_p keeps as many as needed to reach p (adapts to how sure the model is).
+- Seed = which page of the "random number book" you read; the same seed and settings give the same answer, even across runs. A different temperature with the same seed can give a different word (same number, different ruler).
+- num_predict counts tokens, not words (40 tokens = 34 words). An answer at num_predict=40 looked finished, but done_reason said "length", so trust done_reason, not your eyes.
+- Cloud APIs bill input and output tokens separately (output pricier). An 8-word prompt = 39 input tokens because of hidden role markers + Qwen's default system prompt.
+
+**Problems hit:** none in the code. The hard part was understanding seed; it clicked with the "book of random numbers + ruler" picture.
+
+**Questions I can now answer (quiz 4/4):**
+1. Temperature for JSON extraction? → 0, so the output is consistent (but consistent ≠ correct).
+2. How do you know an answer really finished? → `done_reason == "stop"`; `"length"` = cut off.
+3. How do you reproduce a strange answer? → save the seed, settings, model and the whole message history.
+4. Why do input tokens grow in a long chat? → the whole history is resent every turn; fix with a sliding window.
+
+**Next:** A1 Python + NumPy (cosine similarity).
+
+## 2026-12-16 — Week 1, Day 1 (cont.): A1 Python + NumPy → semantic search
+
+**Built:** `a1-numpy/` — six tiny scripts: Python refresh → NumPy arrays → dot product (drinks as [sweet, bitter, hot]) → cosine similarity → real sentence embeddings with `nomic-embed-text` → matrix multiply with `@`.
+
+**Learned:**
+- `"tea" in s` is case-sensitive, so text matching is fragile; embeddings match by meaning ("hot drink" found the tea sentences with no shared words).
+- Arrays need matching shapes; broadcasting stretches a single number. Shape errors are the most common AI-code bug.
+- The dot product rewards big numbers (an extra-sweet milkshake "beat" coffee); cosine only compares direction (tea vs strong_tea = 1.0, opposite = -1.0).
+- Real embedding scores are relative (an unrelated sentence still scored 0.40): rank them, the highest wins.
+- `(N, 768) @ (768,)` → N scores in one step; normalised vectors make dot = cosine; Ollama embeddings already have length 1.
+
+**Problems hit:** none. My own TRY with "Tea and coffee are drinks" exposed the case-sensitivity issue.
+
+**Questions I can now answer (quiz 3/3):** why cosine over dot · how to read similarity scores · the shapes of matrix @ question and why `@` beats a loop. Full Q&A + interview questions in `REVISION.md`.
+
+**Next:** setup tasks, then Week 2 (P3, EH, Pandas/Matplotlib).

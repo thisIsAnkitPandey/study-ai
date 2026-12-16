@@ -1,0 +1,11 @@
+# Dependencies (reinstall with `npm install` / requirements.txt)
+node_modules/
+.venv/
+__pycache__/
+
+# Chat logs contain your conversations — keep them local
+logs/
+
+# Secrets (API keys) — never commit
+.env
+
