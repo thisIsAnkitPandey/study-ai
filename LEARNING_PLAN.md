@@ -38,6 +38,7 @@ Why parallel: Track B keeps you motivated with working apps; Track A slowly make
 - **Evals too late** → the eval harness (EH) is built in Month 1 and reused by every project that measures quality.
 - **A small model grading itself** → LLM-as-judge must always be a *stronger* model than the one being tested.
 - **Surprise API bills** → set a hard monthly spending limit in the provider console before P5.
+- **Surprise AWS bills** → before P36: turn on MFA for the root account, create a budget alarm (e.g. $5), and tear down everything after each AWS project.
 - **Learning in a bubble** → Week 1: save 10 real AI-engineer job posts and map their skills to this plan; re-check in Month 4.
 
 **Keep Track A practical:** learn math only to the level the next project needs, always through code you run.
@@ -187,7 +188,9 @@ Why parallel: Track B keeps you motivated with working apps; Track A slowly make
 - ⬜ **P33. Docker & deployment** — containerise, deploy to a cloud service, secrets, health checks
 - ⬜ **P34. Model serving** — serve an open model with vLLM (Colab GPU); batching, throughput vs latency
 - ⬜ **P35. Model selection & quantization** — eval set on 3B vs 7B, Q4 vs Q8, local vs cloud; accuracy/speed/cost table
-- **Interview Qs:** Streaming to a browser? Reducing latency & cost? Provider outage? What do you log? Debugging a user-reported bad answer? Prompt injection defences? Self-host vs API? What is vLLM?
+- ⬜ **P36. AWS for AI engineers** — account safety (root MFA, budget alarm), IAM users/roles/policies (least privilege), S3 for documents, call AWS from Python with `boto3`, call an LLM through **Amazon Bedrock** and add it as a provider in your P5 `llm()` function
+- ⬜ **P37. Deploy on AWS** — ship the P28 app: Docker image → ECR → a container service (ECS Fargate or the simplest current option), documents in S3, keys in Secrets Manager, logs in CloudWatch; compare your own RAG with a managed one (Bedrock Knowledge Bases); tear it all down after
+- **Interview Qs:** Streaming to a browser? Reducing latency & cost? Provider outage? What do you log? Debugging a user-reported bad answer? Prompt injection defences? Self-host vs API? What is vLLM? IAM role vs user? How do you store secrets on AWS? How would you deploy and scale an LLM app on AWS? Bedrock vs calling a provider's API directly?
 
 ## B9. Software engineering basics (don't skip — scheduled in Week 1, then practised every week)
 - ⬜ Git & GitHub (branches, pull requests), writing READMEs — **every project goes public on GitHub; this is your portfolio**
@@ -314,8 +317,8 @@ One original project that combines **RAG + tools/MCP + evals + deployment + obse
 | 17 | **AG10** your own agent · **AG11** LangGraph | A6 how LLMs are trained: pre-training, SFT, RLHF/DPO |
 | 18 | **P24–P26** LoRA fine-tune on Colab → Ollama → evaluate | A6 Hugging Face `transformers` in Colab |
 | 19 | **P28** web API + streaming UI · **P29** reliability & cost · **P30** observability | A6 quantization, open models, reasoning models |
-| 20 | **P31** guardrails · **P32** evals in CI · **P33** Docker + deploy | Catch-up |
-| 21 | **P35** model selection · **P22** vision · **P23** speech · **P34** vLLM | Revision of all Track A |
+| 20 | **P31** guardrails · **P32** evals in CI · **P33** Docker + deploy | **P36** AWS basics + Bedrock · catch-up |
+| 21 | **P37** deploy on AWS · **P35** model selection · **P22** vision · **P23** speech · **P34** vLLM | Revision of all Track A |
 
 ✅ **Checkpoint 5:** A deployed app with streaming, tracing and CI evals; explain RAG vs fine-tuning and LoRA.
 
@@ -323,7 +326,7 @@ One original project that combines **RAG + tools/MCP + evals + deployment + obse
 | Week | Focus |
 |---|---|
 | 22 | 🎯 **Take-home T2** support agent (polish AG9) · **AG13** how coding agents work · finish remaining system designs |
-| 23–24 | **C3 Capstone** — RAG + tools/MCP + evals + deployment + observability; public repo + demo + blog post (pick the idea in Month 4) |
+| 23–24 | **C3 Capstone** — RAG + tools/MCP + evals + deployment on AWS + observability; public repo + demo + blog post (pick the idea in Month 4) |
 | 25 | **C4** Interview prep: all "Interview Qs" out loud · 2-minute project stories |
 | 26 | Mock interviews (concepts, live coding "mini RAG in 45 min", system design) — include **at least one with a real person** · **buffer** |
 
@@ -341,4 +344,4 @@ Skip: all ⭐ items, P6, P11, P13, P16, P23, P34, AG5, and ⭐ JS side-by-sides.
 - [x] P2 parameters playground (quiz 4/4)
 - [x] A1 Python refresh + NumPy (quiz 3/3)
 - [x] P3 structured extractor (quiz 4/4)
-- [ ] **Next up (Week 2):** EH eval harness · A1 Pandas + Matplotlib · save 10 job posts
+- [ ] **Next up (Week 2):** EH eval harness · A1 Pandas + Matplotlib

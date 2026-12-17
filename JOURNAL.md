@@ -1,7 +1,7 @@
 # Learning Journal
 
 > **Current position:** Week 2 · P1 ✅ · P2 ✅ · A1 NumPy ✅ · P3 ✅ 4/4 (Week 1 finished on Day 1). Revision file: `REVISION.md`.
-> **Pending:** save 10 job posts · commit P3.
+> **Pending:** — (job posts saved in `job-posts.md`; recheck in Month 4).
 > **Next:** EH eval harness (run the extractor on ~10 emails, score it) · A1 Pandas + Matplotlib. Tiny files, one idea each.
 > **Setup:** Python 3.12 venv at `.venv/` (all projects in Python). Log hours per session to compare with the ~3 h/day plan.
 > **Last updated:** 2026-12-17
