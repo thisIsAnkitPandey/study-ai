@@ -67,6 +67,72 @@ It doesn't make the full answer faster. It shows tokens as they are generated, s
 
 ---
 
+## P3 — Structured extractor
+
+### My quiz — ✅ 4/4
+
+<details><summary>1. "Reply with ONLY the JSON" worked 3/3. Why isn't that enough, and what do you use instead?</summary>
+
+A prompt is a request; it can fail sometimes, and at scale that means daily crashes. Use `format=` with a schema: Ollama blocks any token that would break it (constrained decoding). The model isn't changed; its choices are filtered.
+</details>
+
+<details><summary>2. The schema allowed "98765 43210" as the phone. Why, and what caught it?</summary>
+
+The schema only checks the type (string), and that is a valid string. My Pydantic `@field_validator` (10 digits, no spaces) caught it, after the model replied.
+</details>
+
+<details><summary>3. `deadline: str` is required and the email has no deadline. What happens? Fix?</summary>
+
+The model invents a value ("not specified"), which is a hallucination caused by the schema. Make it optional: `deadline: str | None = None`, so it can return null; then check `if order.deadline is None`.
+</details>
+
+<details><summary>4. In the retry loop, how does the model know what it did wrong?</summary>
+
+We append its bad reply (assistant) and the Pydantic error (user) to `messages`. The model is stateless, so it only knows because we resend them.
+</details>
+
+### Interview questions
+
+<details><summary>How do you get reliable JSON out of an LLM?</summary>
+
+1. Structured outputs / JSON schema (`format=` in Ollama, "structured outputs" in cloud APIs) so the shape is enforced.
+2. Validate with Pydantic (types + business rules).
+3. Retry with the error message on failure.
+4. temperature 0, and check the finish reason (cut-off JSON is broken JSON).
+</details>
+
+<details><summary>JSON mode vs structured outputs (JSON schema)?</summary>
+
+JSON mode guarantees valid JSON syntax but not which keys or types. Structured outputs enforce an exact schema: required keys, types, enums.
+</details>
+
+<details><summary>What is constrained decoding?</summary>
+
+At each generation step, tokens that would violate the format/grammar get probability 0, so the model can only produce valid output. It's an extra filter in the sampling loop.
+</details>
+
+<details><summary>What is Pydantic and why use it with LLMs?</summary>
+
+A Python library for defining data shapes with type hints. It generates JSON schemas (to send to the model), parses and validates responses, and gives precise error messages (useful for retries). It's Python's equivalent of zod.
+</details>
+
+<details><summary>Schema validation vs business-rule validation?</summary>
+
+Schema: structure and types (is `quantity` an integer?). Business rules: meaning (is the phone 10 digits? quantity > 0? valid email?). The schema can be enforced during generation; business rules are checked afterwards in code.
+</details>
+
+<details><summary>How do you stop an extractor from hallucinating missing fields?</summary>
+
+Make fields optional (nullable) where data may be missing, tell the model to use null for anything not mentioned, and validate. Required fields force the model to invent something.
+</details>
+
+<details><summary>What can go wrong with retries?</summary>
+
+Extra cost and latency (each retry resends everything), and the model may repeat the same mistake. Cap the attempts (e.g. 3), log failures, and have a fallback (flag for human review).
+</details>
+
+---
+
 ## A1 — Python + NumPy (semantic search from scratch)
 
 ### My quiz — ✅ 3/3

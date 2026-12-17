@@ -1,10 +1,10 @@
 # Learning Journal
 
-> **Current position:** Week 1 done early (Day 1!) · P1 ✅ 5/5 · P2 ✅ 4/4 · A1 NumPy ✅ 3/3. Revision file: `REVISION.md`.
-> **Pending:** setup (personal GitHub repo, save 10 job posts) · commit p01-chatbot, p02-parameters, a1-numpy, REVISION.md.
-> **Next:** Week 2 — P3 structured extractor (Pydantic) · EH eval harness · A1 Pandas + Matplotlib. Tiny files, one idea each.
+> **Current position:** Week 2 · P1 ✅ · P2 ✅ · A1 NumPy ✅ · P3 ✅ 4/4 (Week 1 finished on Day 1). Revision file: `REVISION.md`.
+> **Pending:** save 10 job posts · commit P3.
+> **Next:** EH eval harness (run the extractor on ~10 emails, score it) · A1 Pandas + Matplotlib. Tiny files, one idea each.
 > **Setup:** Python 3.12 venv at `.venv/` (all projects in Python). Log hours per session to compare with the ~3 h/day plan.
-> **Last updated:** 2026-12-16
+> **Last updated:** 2026-12-17
 
 ---
 
@@ -71,3 +71,23 @@
 **Questions I can now answer (quiz 3/3):** why cosine over dot · how to read similarity scores · the shapes of matrix @ question and why `@` beats a loop. Full Q&A + interview questions in `REVISION.md`.
 
 **Next:** setup tasks, then Week 2 (P3, EH, Pandas/Matplotlib).
+
+## 2026-12-17 — Week 2, Day 2: GitHub setup + P3 structured extractor
+
+**Setup:** personal GitHub repo `study-ai`, pushed over a separate SSH key (`github-personal`) so the work login is never used. Folder renamed to `~/Desktop/11304`.
+
+**Built:** `p03-extractor/` — five tiny scripts: ask for JSON → `format="json"` → Pydantic schema → `@field_validator` → retry with the error.
+
+**Learned:**
+- The model wrapped the JSON in chatty text and ```` ``` ```` fences, so `json.loads` failed at char 0. A system message / "ONLY JSON" helped (3/3), but a prompt is a request, not a guarantee.
+- `format="json"` = valid syntax but invented keys (`deadline`); `format=schema` = exact keys + types, via constrained decoding (a filter in the P2 sampling loop).
+- Pydantic = Python's zod. `class Order(BaseModel)` means "inherits from", not "takes an input". Type hints are enforced by Pydantic.
+- Schema = shape; validation = business rules ("98765 43210" is a valid string but not 10 digits).
+- Required fields make the model invent values ("not specified"); `str | None = None` lets it return null.
+- Retry works because we resend the bad reply + error (stateless model). Python bits: f-strings, decorators.
+
+**Problems hit:** none. My exercise: added `print(messages)` before each call, which shows the list growing from 1 to 3 messages on the retry.
+
+**Questions I can now answer (quiz 4/4):** why prompts aren't enough · schema vs validator · required fields and hallucination · how retry feedback works. Full Q&A + interview questions in `REVISION.md`.
+
+**Next:** EH eval harness.
