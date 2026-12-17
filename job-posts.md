@@ -22,6 +22,26 @@ Details marked *(summary)* come from the search summary, not the full post. Open
 
 ---
 
+## Stretch: the big AI labs
+
+| Role — Company | Link | Notes *(summary)* |
+|---|---|---|
+| Applied AI Engineer (Enterprise / Commercial / Startups / Public Sector) — **Anthropic** | [Commercial](https://job-boards.greenhouse.io/anthropic/jobs/5483945008) · [Startups, Physical AI](https://job-boards.greenhouse.io/anthropic/jobs/5454673008) · [Enterprise](https://www.welcometothejungle.com/en/companies/anthropic/jobs/applied-ai-engineer_new-york_grg2uwgm) | **4+ yrs** (enterprise often 6+); production LLM apps: prompting, **context engineering, agents, MCP, evals**; Python or TypeScript; customer-facing |
+| Grok Engineer / Grok Field Engineer — **xAI** | [Lead Grok Engineer](https://job-boards.greenhouse.io/xai/jobs/4925855007) · [Grok Field Engineer](https://job-boards.greenhouse.io/xai/jobs/4914576007) | Senior 6+ yrs (field role 3+); Python / TypeScript (/ Rust); prompt engineering; take-home + technical screen |
+| Forward Deployed Engineer — **OpenAI** | [FDE SF](https://openai.com/careers/forward-deployed-software-engineer-sf-san-francisco/) · [FDE Gov](https://openai.com/careers/forward-deployed-engineer-gov-washington-dc/) | **5+ yrs** (software FDE 7+); production Python/JS, LLM-powered systems; customer-facing; up to 50% travel |
+
+**What the labs add on top of the regular posts:**
+- **4–7+ years of experience** and **customer-facing** work (helping companies build on the models). This matches the plan's honest view: aim for an AI engineer job first, then the labs after 1–2 years.
+- **TypeScript** appears as often as Python. My plan is Python-first, so add TypeScript later if I aim for these roles.
+- The technical topics (context engineering, agents, MCP, evals) are all already in my plan.
+
+**For an experienced software engineer with 0 years of AI experience:**
+- The "X+ years" in these posts are mostly **total engineering years** ("5+ years of engineering experience"), not years of AI work. Some ask for 1–2 years on LLM systems *within* that.
+- So the gap is usually **proof of AI skills**, not years: shipped LLM projects, ideally something real people use. That's what my portfolio, take-homes and AWS-deployed capstone are for.
+- Most open AI-engineer roles are on the applied side (LLM APIs, RAG, evals, agents), which fits backend/full-stack engineers best. ML-research roles are a different track.
+
+---
+
 ## Patterns across the search results
 
 **Asked for again and again:**
