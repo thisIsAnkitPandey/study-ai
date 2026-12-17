@@ -1,8 +1,8 @@
 # Learning Journal
 
-> **Current position:** Week 2 · P1 ✅ · P2 ✅ · A1 NumPy ✅ · P3 ✅ 4/4 (Week 1 finished on Day 1). Revision file: `REVISION.md`.
+> **Current position:** Week 2 · 01 chatbot ✅ · 02 parameters ✅ · 03 NumPy ✅ · 04 extractor ✅ · 05 eval harness ✅ 4/4. Folders are numbered in the order I do them. Revision file: `REVISION.md`.
 > **Pending:** — (job posts saved in `job-posts.md`; recheck in Month 4).
-> **Next:** EH eval harness (run the extractor on ~10 emails, score it) · A1 Pandas + Matplotlib. Tiny files, one idea each.
+> **Next:** A1 Pandas + Matplotlib (folder 06) · A2 linear algebra. Tiny files, one idea each.
 > **Setup:** Python 3.12 venv at `.venv/` (all projects in Python). Log hours per session to compare with the ~3 h/day plan.
 > **Last updated:** 2026-12-17
 
@@ -17,7 +17,7 @@
 
 ## 2026-12-16 — Week 1, Day 1: P1 CLI chatbot
 
-**Built:** `p01-chatbot/chat.py` — streaming chatbot with memory; added `/clear`, `/tokens`, `/quit`, comedian personality, sliding window (system + last N).
+**Built:** `01-chatbot/chat.py` — streaming chatbot with memory; added `/clear`, `/tokens`, `/quit`, comedian personality, sliding window (system + last N).
 
 **Learned:**
 - The model is stateless; memory = the `messages` list resent every turn.
@@ -35,7 +35,7 @@
 
 ## 2026-12-16 — Week 1, Day 1 (cont.): P2 parameters playground
 
-**Built:** `p02-parameters/` — six tiny scripts, one setting each: `1_temperature`, `2_seed`, `3_top_p`, `4_num_predict`, `5_stop`, `6_tokens`. (Started as one big file; split up because one file with 5 experiments felt overwhelming. Tiny files work much better for me.)
+**Built:** `02-parameters/` — six tiny scripts, one setting each: `1_temperature`, `2_seed`, `3_top_p`, `4_num_predict`, `5_stop`, `6_tokens`. (Started as one big file; split up because one file with 5 experiments felt overwhelming. Tiny files work much better for me.)
 
 **Learned:**
 - The word-picking loop: scores → temperature → top_k/top_p filter → random number from the seed picks a word → repeat until end token / stop / num_predict.
@@ -57,7 +57,7 @@
 
 ## 2026-12-16 — Week 1, Day 1 (cont.): A1 Python + NumPy → semantic search
 
-**Built:** `a1-numpy/` — six tiny scripts: Python refresh → NumPy arrays → dot product (drinks as [sweet, bitter, hot]) → cosine similarity → real sentence embeddings with `nomic-embed-text` → matrix multiply with `@`.
+**Built:** `03-numpy-search/` — six tiny scripts: Python refresh → NumPy arrays → dot product (drinks as [sweet, bitter, hot]) → cosine similarity → real sentence embeddings with `nomic-embed-text` → matrix multiply with `@`.
 
 **Learned:**
 - `"tea" in s` is case-sensitive, so text matching is fragile; embeddings match by meaning ("hot drink" found the tea sentences with no shared words).
@@ -76,7 +76,7 @@
 
 **Setup:** personal GitHub repo `study-ai`, pushed over a separate SSH key (`github-personal`) so the work login is never used. Folder renamed to `~/Desktop/11304`.
 
-**Built:** `p03-extractor/` — five tiny scripts: ask for JSON → `format="json"` → Pydantic schema → `@field_validator` → retry with the error.
+**Built:** `04-extractor/` — five tiny scripts: ask for JSON → `format="json"` → Pydantic schema → `@field_validator` → retry with the error.
 
 **Learned:**
 - The model wrapped the JSON in chatty text and ```` ``` ```` fences, so `json.loads` failed at char 0. A system message / "ONLY JSON" helped (3/3), but a prompt is a request, not a guarantee.
@@ -91,3 +91,21 @@
 **Questions I can now answer (quiz 4/4):** why prompts aren't enough · schema vs validator · required fields and hallucination · how retry feedback works. Full Q&A + interview questions in `REVISION.md`.
 
 **Next:** EH eval harness.
+
+## 2026-12-17 — Week 2, Day 2 (cont.): job posts, AWS in the plan, 05 eval harness
+
+**Also done:** saved 10 job posts plus AI-lab roles (Anthropic, xAI, OpenAI) in `job-posts.md`. The biggest gap was AWS, so I added P36 (AWS basics + Bedrock) and P37 (deploy on AWS) to the plan. Renamed project folders to `01-…05-` in the order I did them.
+
+**Built:** `05-eval-harness/` — test cases (10 messy emails + expected answers), the extractor as a function, and 5 tiny files: one case → all cases → speed & tokens → compare prompts → my final prompt.
+
+**Learned:**
+- The extractor that "looked fine" scored **1/10**. Phone failed 8/10 (spaces, dashes, +91, leading 0).
+- The eval loop: score → read the failures → fix the most common → rerun. 1/10 → 5/10 (rules) → 8/10 (product rule + phone cleaned in code) → 10/10 (name rule).
+- A product rule broke a name in another case: a **regression**. Rerun everything after every change.
+- Exact rules belong in code: cleaning digits fixed phones for every prompt (basic prompt 1/10 → 6/10).
+- Test cases can be debatable ("Anita" vs "Anita Das"). 10/10 on tuned cases risks overfitting, so keep unseen cases.
+- Latency varies (2.74 s vs 3.37 s for the same run); token counts don't.
+
+**Questions I can now answer (quiz 4/4):** why one example isn't enough · regressions · code vs prompt fixes · overfitting. Full Q&A + interview questions in `REVISION.md`.
+
+**Next:** A1 Pandas + Matplotlib.

@@ -106,7 +106,7 @@ Why parallel: Track B keeps you motivated with working apps; Track A slowly make
 - ✅ **P1. CLI chatbot with memory** — roles, stateless model, streaming
 - ✅ **P2. Parameters playground** — temperature, top_p, max tokens, seed, stop sequences
 - ✅ **P3. Structured extractor** — messy text → JSON; Pydantic validation; retry on failure
-- ⬜ **EH. Eval harness** — a tiny reusable script: run N test cases, score them, report accuracy + tokens + latency. Reused by P4, P19, AG7, P26, P32
+- ✅ **EH. Eval harness** — a tiny reusable script: run N test cases, score them, report accuracy + tokens + latency. Reused by P4, P19, AG7, P26, P32
 - ⬜ **P4. Prompt engineering lab** — zero-shot → few-shot → chain-of-thought; measure accuracy of each
 - ⬜ **P5. Cloud API + provider switch** — a cloud LLM API (set a spending limit first), keys in `.env`, rate limits, pricing, prompt caching; one `llm()` function for local or cloud
 - ⬜ **P6. Reasoning models** — same hard problem with/without "thinking"; compare accuracy, tokens, cost
@@ -344,4 +344,5 @@ Skip: all ⭐ items, P6, P11, P13, P16, P23, P34, AG5, and ⭐ JS side-by-sides.
 - [x] P2 parameters playground (quiz 4/4)
 - [x] A1 Python refresh + NumPy (quiz 3/3)
 - [x] P3 structured extractor (quiz 4/4)
-- [ ] **Next up (Week 2):** EH eval harness · A1 Pandas + Matplotlib
+- [x] EH eval harness (quiz 4/4, extractor 1/10 → 10/10)
+- [ ] **Next up (Week 2):** A1 Pandas + Matplotlib · A2 linear algebra

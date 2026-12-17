@@ -67,7 +67,70 @@ It doesn't make the full answer faster. It shows tokens as they are generated, s
 
 ---
 
-## P3 — Structured extractor
+## 05 — Eval harness (EH)
+
+### My quiz — ✅ 4/4
+
+<details><summary>1. The extractor looked fine by eye but scored 1/10. Why did eyeballing miss it?</summary>
+
+I only tested one email. An eval runs many cases and gives a score you can compare after every change.
+</details>
+
+<details><summary>2. The product rule raised the score but broke case 7's name. What's that called, how do you catch it?</summary>
+
+A **regression**. Catch it by rerunning **all** cases after every change, because the break is often where you weren't looking. (Later: run evals automatically on every push, P32.)
+</details>
+
+<details><summary>3. When do you fix something in code instead of the prompt?</summary>
+
+When it's exact and rule-based (digits, formats): code is 100% reliable, free and instant, and it helps every prompt (file 2 went 1/10 → 6/10 with no prompt change). Use the model for the fuzzy part.
+</details>
+
+<details><summary>4. 10/10 after tuning on these 10 cases. Why isn't it ready?</summary>
+
+**Overfitting**: the prompt was tuned to these exact cases. Test on new emails it was never tuned on (a held-out set), and use more cases (50–200).
+</details>
+
+### Interview questions
+
+<details><summary>What is an eval and why do you need one?</summary>
+
+An automated test set (inputs + expected outputs) plus a scoring method. It turns "looks right" into a number, so you can compare prompts/models/settings and catch regressions before shipping.
+</details>
+
+<details><summary>What do you measure in an LLM eval?</summary>
+
+Quality (accuracy, per-field or per-task), latency (avg, plus time to first token), cost (input/output tokens), reliability (failure/invalid-format rate), and safety. Look at quality, speed and cost together.
+</details>
+
+<details><summary>How do you score LLM outputs?</summary>
+
+Cheapest that works: exact match → code rules (format, properties) → LLM-as-judge (a stronger model, for open-ended answers) → human review (final truth on small samples).
+</details>
+
+<details><summary>How do you build a good test set?</summary>
+
+Real, messy, varied inputs, including hard edge cases; expected answers written carefully (they define "correct"); enough cases (50–200 for decisions); a held-out part you never tune on; add every real bug you find as a new case.
+</details>
+
+<details><summary>What is overfitting to an eval?</summary>
+
+Tuning the prompt until your specific test cases pass, so the score no longer reflects real-world performance. Prevent it with a held-out set and fresh cases.
+</details>
+
+<details><summary>Your eval score dropped after a change. What do you do?</summary>
+
+Compare the failures before and after (which cases/fields changed), check whether it's a real regression or noise/a debatable test case, then fix or revert. Never judge by the total alone.
+</details>
+
+<details><summary>Why can latency differ between two identical runs?</summary>
+
+Machine load, cold starts (loading the model into memory), network/server load for APIs. Report averages over many cases and compare versions under the same conditions. Token counts stay the same.
+</details>
+
+---
+
+## 04 — Structured extractor (P3)
 
 ### My quiz — ✅ 4/4
 
