@@ -1,8 +1,8 @@
 # Learning Journal
 
-> **Current position:** Week 2 · 01 chatbot ✅ · 02 parameters ✅ · 03 NumPy ✅ · 04 extractor ✅ · 05 eval harness ✅ 4/4. Folders are numbered in the order I do them. Revision file: `REVISION.md`.
-> **Pending:** — (job posts saved in `job-posts.md`; recheck in Month 4).
-> **Next:** A1 Pandas + Matplotlib (folder 06) · A2 linear algebra. Tiny files, one idea each.
+> **Current position:** Week 2 · 01 chatbot ✅ · 02 parameters ✅ · 03 NumPy ✅ · 04 extractor ✅ · 05 eval harness ✅ · 06 Pandas + Matplotlib ✅ 3/3. Folders are numbered in the order I do them. Revision file: `REVISION.md`. Focus: AI only (no DSA).
+> **Pending:** 06 not committed yet · file 2 TRY ("final" rows) not written (optional).
+> **Next:** A2 linear algebra (folder 07). Tiny files, one idea each.
 > **Setup:** Python 3.12 venv at `.venv/` (all projects in Python). Log hours per session to compare with the ~3 h/day plan.
 > **Last updated:** 2026-12-17
 
@@ -109,3 +109,22 @@
 **Questions I can now answer (quiz 4/4):** why one example isn't enough · regressions · code vs prompt fixes · overfitting. Full Q&A + interview questions in `REVISION.md`.
 
 **Next:** A1 Pandas + Matplotlib.
+
+## 2026-12-17 — Week 2, Day 2 (cont.): plan decision + 06 Pandas & Matplotlib
+
+**Decided:** stay **AI only**. No separate DSA track. System design now lives inside every project through a new "Design it" step (from Week 3), and AWS basics (P36) moved from Week 20 to Week 8 so the PDF-chat app (P17) goes live in Month 2.
+
+**Built:** `06-pandas-plots/`: ran my extractor with 3 prompts × 10 cases into `results.csv`, then 5 tiny files: load & look → filter → group → bar chart → histogram.
+
+**Learned:**
+- NumPy = numbers and math (embeddings) · Pandas = named tables (results, logs) · Matplotlib = charts.
+- Filter with a True/False mask, no loop. Mean of True/False = accuracy; `max` on it just says "any correct?", so pick the calculation per column.
+- Final prompt: 100% vs 50% for basic, but 2.3× the input tokens at the same speed. Output tokens (~65) set the time, so a longer prompt costs money, not time.
+- An average hides slow runs; the histogram showed one 5.15 s run (cold start). Real systems use p95.
+- I don't memorise syntax; I know which tool to reach for.
+
+**Problems hit:** none. TRYs done: `tail()`, `.max()`, seconds bar chart, bins 3/30. File 2's TRY skipped.
+
+**Questions I can now answer (quiz 3/3):** accuracy vs token cost trade-off · why the average hides latency · NumPy vs Pandas. Full Q&A + interview questions in `REVISION.md`.
+
+**Next:** A2 linear algebra (folder 07).

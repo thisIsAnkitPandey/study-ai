@@ -26,8 +26,9 @@ Why parallel: Track B keeps you motivated with working apps; Track A slowly make
 3. **Extend** — *you* write the exercise features yourself (the tutor reviews, helps when stuck); from Month 2, add a few tests
 4. **Break** — break it on purpose, read the logs, find out why
 5. **Quiz** — the tutor asks 3–5 questions; you explain the concept back in your own words
-6. **Ship** — prepare README + `.gitignore`, then commit and push to your personal GitHub
-7. **Journal** — add the entry to `JOURNAL.md`
+6. **Design it** (from Week 3, ~20 min) — draw the project as an ASCII diagram (HLD), ask "what breaks at 1000 users?", name the trade-offs; look at how the code is split into classes/modules (LLD)
+7. **Ship** — prepare README + `.gitignore`, then commit and push to your personal GitHub
+8. **Journal** — add the entry to `JOURNAL.md`
 
 **Safeguards (what usually goes wrong, and the rule against it):**
 - **Forgetting old topics** → every week's catch-up day starts with 10 random interview questions from *earlier* weeks.
@@ -39,6 +40,7 @@ Why parallel: Track B keeps you motivated with working apps; Track A slowly make
 - **A small model grading itself** → LLM-as-judge must always be a *stronger* model than the one being tested.
 - **Surprise API bills** → set a hard monthly spending limit in the provider console before P5.
 - **Surprise AWS bills** → before P36: turn on MFA for the root account, create a budget alarm (e.g. $5), and tear down everything after each AWS project.
+- **Taking on too much** → AI only, one track. System design and AWS are not separate tracks: they live inside the projects ("Design it" step, P36 in Week 8).
 - **Learning in a bubble** → Week 1: save 10 real AI-engineer job posts and map their skills to this plan; re-check in Month 4.
 
 **Keep Track A practical:** learn math only to the level the next project needs, always through code you run.
@@ -54,8 +56,8 @@ Why parallel: Track B keeps you motivated with working apps; Track A slowly make
 ## A1. Python for AI
 - ✅ Python basics refresh: functions, classes, list/dict comprehensions, virtual envs, `uv`/pip
 - ✅ **NumPy**: arrays, shapes, broadcasting, matrix multiply — *implement cosine similarity in NumPy*
-- ⬜ **Pandas**: load a CSV, filter, group, clean data
-- ⬜ **Matplotlib**: plot a loss curve, a histogram, a scatter of embeddings
+- ✅ **Pandas**: load a CSV, filter, group, clean data
+- ✅ **Matplotlib**: plot a loss curve, a histogram, a scatter of embeddings
 - ⬜ **Jupyter / Colab** notebooks
 
 ## A2. Math you actually need (intuition first)
@@ -287,7 +289,7 @@ One original project that combines **RAG + tools/MCP + evals + deployment + obse
 | 5 | **P9** useful MCP server · **P10** MCP over HTTP | A3 ML concepts: regression, train/test split, overfitting (scikit-learn) |
 | 6 | **P12** document parsing · **P14** simple RAG · **P15** embeddings explorer | A3 🎯 ticket classifier: TF-IDF vs embeddings |
 | 7 | 🎯 **P17** chat with your PDFs | A3 metrics (precision/recall/F1) · k-means clustering |
-| 8 | **P13** synthetic test sets · **P6** reasoning models · **P11** tool design lab | Catch-up + revision |
+| 8 | **P13** synthetic test sets · **P6** reasoning models · **P11** tool design lab | **P36** AWS basics + Bedrock, then put P17 live (simplest current AWS option) · catch-up |
 
 ✅ **Checkpoint 2:** Without looking, build a PDF Q&A with citations; explain precision vs recall and overfitting.
 
@@ -317,7 +319,7 @@ One original project that combines **RAG + tools/MCP + evals + deployment + obse
 | 17 | **AG10** your own agent · **AG11** LangGraph | A6 how LLMs are trained: pre-training, SFT, RLHF/DPO |
 | 18 | **P24–P26** LoRA fine-tune on Colab → Ollama → evaluate | A6 Hugging Face `transformers` in Colab |
 | 19 | **P28** web API + streaming UI · **P29** reliability & cost · **P30** observability | A6 quantization, open models, reasoning models |
-| 20 | **P31** guardrails · **P32** evals in CI · **P33** Docker + deploy | **P36** AWS basics + Bedrock · catch-up |
+| 20 | **P31** guardrails · **P32** evals in CI · **P33** Docker + deploy | Catch-up |
 | 21 | **P37** deploy on AWS · **P35** model selection · **P22** vision · **P23** speech · **P34** vLLM | Revision of all Track A |
 
 ✅ **Checkpoint 5:** A deployed app with streaming, tracing and CI evals; explain RAG vs fine-tuning and LoRA.
@@ -345,4 +347,6 @@ Skip: all ⭐ items, P6, P11, P13, P16, P23, P34, AG5, and ⭐ JS side-by-sides.
 - [x] A1 Python refresh + NumPy (quiz 3/3)
 - [x] P3 structured extractor (quiz 4/4)
 - [x] EH eval harness (quiz 4/4, extractor 1/10 → 10/10)
-- [ ] **Next up (Week 2):** A1 Pandas + Matplotlib · A2 linear algebra
+- [x] A1 Pandas + Matplotlib (quiz 3/3)
+- [x] Plan change: AI-only focus; "Design it" step added to the loop; P36 AWS moved to Week 8
+- [ ] **Next up (Week 2):** A2 linear algebra

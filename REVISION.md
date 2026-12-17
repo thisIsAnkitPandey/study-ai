@@ -67,6 +67,48 @@ It doesn't make the full answer faster. It shows tokens as they are generated, s
 
 ---
 
+## 06 — Pandas + Matplotlib (A1)
+
+### Quiz (3/3)
+
+**1. The final prompt is 100% accurate vs 50% for basic, but uses 176 input tokens instead of 76 at the same speed. Which do you pick for 1 lakh emails a day?**
+The final prompt. Speed is the same because output tokens are the same (~65). Trade-off: input tokens cost money, so the input bill is ~2.3× higher. But 50% wrong orders cost far more. Next step: try to shorten the prompt while the eval stays at 100%.
+
+**2. "The average is 3.7 s, so every user gets an answer in ~3.7 s." Why is that wrong?**
+The average hides the slow runs: some took up to 5 s (cold start). A histogram shows the full spread. Real systems track p95 latency.
+
+**3. Embeddings + cosine vs grouping eval results: NumPy or Pandas?**
+Embeddings → NumPy (just numbers, math with `@`). Grouping results → Pandas (named table with mixed types).
+
+### Interview questions
+
+<details><summary>NumPy vs Pandas: what's the difference?</summary>
+
+NumPy is a fast grid of numbers of one type, used for math (vectors, matrices, embeddings). Pandas is a table (DataFrame) with named columns of different types (text, bools, numbers), used for loading, filtering, grouping and cleaning data. Pandas is built on top of NumPy.
+</details>
+
+<details><summary>How would you find which prompt version performs best from a CSV of eval results?</summary>
+
+`pd.read_csv` → `groupby("prompt")[["correct", "seconds", "tokens_in"]].mean()`. The mean of a True/False column is the accuracy. Then compare accuracy against cost (tokens) and latency.
+</details>
+
+<details><summary>What is p95 latency and why use it instead of the average?</summary>
+
+The time within which 95% of requests finish. The average hides slow outliers (cold starts, long inputs); p95 shows what the slowest real users experience. In Pandas: `df["seconds"].quantile(0.95)`.
+</details>
+
+<details><summary>Why doesn't a longer prompt make an LLM much slower?</summary>
+
+Input tokens are processed in parallel in one pass (prefill). Output tokens are generated one at a time (decode), so latency mostly depends on output length. A longer prompt mainly raises cost (and slightly the time to first token).
+</details>
+
+<details><summary>Which charts would you use to show eval results?</summary>
+
+A bar chart to compare one number across versions (accuracy per prompt), a histogram to show a distribution (latency spread), and a line chart for values over time (score per run, training loss). Start the y-axis at 0 for bar charts so differences aren't exaggerated.
+</details>
+
+---
+
 ## 05 — Eval harness (EH)
 
 ### My quiz — ✅ 4/4
