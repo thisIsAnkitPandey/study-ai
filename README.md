@@ -10,6 +10,7 @@ Hands-on projects from my AI engineering learning journey. Every project is smal
 | 04 | [Structured extractor](04-extractor/) | P3 | Messy text → validated data: JSON schema, Pydantic validation, retry with the error |
 | 05 | [Eval harness](05-eval-harness/) | EH | Score the extractor on 10 test cases + speed/tokens; improved it from 1/10 to 10/10 |
 | 06 | [Pandas + Matplotlib](06-pandas-plots/) | A1 | Analyse my eval results: filter, group, bar chart of accuracy, histogram of latency |
+| 07 | [Linear algebra with pictures](07-linear-algebra/) | A2 | Vectors as arrows, matrices that move points, a table of scores, and a 2D map of real embeddings |
 
 - **Plan:** [LEARNING_PLAN.md](LEARNING_PLAN.md)
 - **Revision:** [REVISION.md](REVISION.md) — quiz questions + interview questions with answers

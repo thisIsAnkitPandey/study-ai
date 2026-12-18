@@ -67,6 +67,48 @@ It doesn't make the full answer faster. It shows tokens as they are generated, s
 
 ---
 
+## 07 — Linear algebra with pictures (A2)
+
+### Quiz (3/3)
+
+**1. Iced tea `[2, 0]` and milkshake `[5, 0]` have cosine 1, though milkshake is 2.5× sweeter. Why? How would you measure "how much more"?**
+Cosine only looks at direction, not length. The dot product grows with length (iced·milk = 10, milk·milk = 25), and distance (here 3 units) also captures it.
+
+**2. Apply `[[2, 0], [0, 1]]` to the point (3, 5).**
+(6, 5). Each row is a formula: new x = 2×3 + 0×5 = 6, new y = 0×3 + 1×5 = 5. x doubles, y stays.
+
+**3. 1000 questions and 50,000 chunks (768 numbers each): shape of `Q @ S.T`? Best chunk for one question?**
+(1000, 50000). Take `argmax` of that question's row (in RAG, the top few). At this size it's ~400 MB, so real systems use a vector database.
+
+### Interview questions
+
+<details><summary>What is an embedding, in linear-algebra terms?</summary>
+
+A vector (e.g. 768 numbers) that represents the meaning of a text. Texts with similar meanings point in similar directions, so they land close together in that space. Search = find the vectors nearest to the query's vector.
+</details>
+
+<details><summary>What does a matrix do to a vector?</summary>
+
+It moves it to a new vector (a linear transformation: stretch, rotate, shear, project). Each row of the matrix is a dot product with the vector, giving one coordinate of the result. A neural network layer is a matrix multiply (plus a bias and a non-linearity).
+</details>
+
+<details><summary>What is the shape rule for matrix multiplication?</summary>
+
+`(a, n) @ (n, b) → (a, b)`. The inner dimensions must match and disappear. Shape mismatches are the most common bug in AI code; `.T` (transpose) flips rows and columns to make them line up.
+</details>
+
+<details><summary>Why can't you score a query against millions of vectors with a plain matrix multiply?</summary>
+
+It compares against every vector: memory and time grow with the number of documents (1000 × 50,000 scores ≈ 400 MB). Vector databases use approximate nearest-neighbour indexes (e.g. HNSW) to search only the region near the query.
+</details>
+
+<details><summary>What is PCA used for with embeddings?</summary>
+
+Reducing many dimensions (768) to a few (2–3) while keeping the biggest differences, mainly to visualise clusters. It loses information, so search still uses the full vectors.
+</details>
+
+---
+
 ## 06 — Pandas + Matplotlib (A1)
 
 ### Quiz (3/3)

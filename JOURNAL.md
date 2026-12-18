@@ -1,10 +1,10 @@
 # Learning Journal
 
-> **Current position:** Week 2 · 01 chatbot ✅ · 02 parameters ✅ · 03 NumPy ✅ · 04 extractor ✅ · 05 eval harness ✅ · 06 Pandas + Matplotlib ✅ 3/3. Folders are numbered in the order I do them. Revision file: `REVISION.md`. Focus: AI only (no DSA).
-> **Pending:** 06 not committed yet · file 2 TRY ("final" rows) not written (optional).
-> **Next:** A2 linear algebra (folder 07). Tiny files, one idea each.
+> **Current position:** Week 2 · 01 chatbot ✅ · 02 parameters ✅ · 03 NumPy ✅ · 04 extractor ✅ · 05 eval harness ✅ · 06 Pandas + Matplotlib ✅ · 07 linear algebra ✅ 3/3. **Week 2 done.** Folders are numbered in the order I do them. Revision file: `REVISION.md`. Focus: AI only (no DSA).
+> **Pending:** 07 not committed yet · 06 file 2 TRY ("final" rows) not written (optional).
+> **Next:** Week 3 — P4 prompt lab (folder 08) · P5 cloud API · A2 calculus. Tiny files, one idea each. From Week 3, every project gets the "Design it" step.
 > **Setup:** Python 3.12 venv at `.venv/` (all projects in Python). Log hours per session to compare with the ~3 h/day plan.
-> **Last updated:** 2026-12-17
+> **Last updated:** 2026-12-18
 
 ---
 
@@ -128,3 +128,23 @@
 **Questions I can now answer (quiz 3/3):** accuracy vs token cost trade-off · why the average hides latency · NumPy vs Pandas. Full Q&A + interview questions in `REVISION.md`.
 
 **Next:** A2 linear algebra (folder 07).
+
+## 2026-12-18 — Week 2: 06 revision + 07 linear algebra with pictures
+
+**Revised 06:** what `results.csv` actually is (one row = one prompt × one email = one model run; 3 × 10 = 30 rows), how a histogram counts values into bins, how the bar chart goes from 30 rows → 3 numbers → 3 bars, why the mean of True/False is the accuracy, `accuracy[[...]]` for order, `.index` vs `.values`.
+
+**Built:** `07-linear-algebra/`, 5 tiny files: vectors as arrows → add & scale → a matrix moves a square → matrix @ matrix (table of scores) → a 2D map of real embeddings (PCA).
+
+**Learned:**
+- Cosine = direction only: iced tea `[2,0]` and milkshake `[5,0]` score 1. The name doesn't matter, only the numbers.
+- `v × -1` points the opposite way (cosine -1).
+- A matrix is a machine that moves points; each row is a dot-product formula. `[[1,1],[0,1]]` shears the square (top slides right).
+- Points can be columns or rows; AI code usually uses one row per item, hence `.T`.
+- `(4, 768) @ (768, 4) → (4, 4)`: I predicted the shape before running it.
+- The embeddings map put fruits, animals and vehicles in their own groups, and lemon/wolf/truck joined the right ones. Search = nearest points.
+
+**Problems hit:** file 3 confused me at first (a whole square at once); one point worked by hand made it click. I also asked why x and y are separate rows: each column is one point.
+
+**Questions I can now answer (quiz 3/3):** cosine vs dot product · applying a matrix to a point · shapes for many questions × many chunks. Full Q&A + interview questions in `REVISION.md`.
+
+**Next:** Week 3: P4 prompt lab (folder 08).

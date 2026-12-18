@@ -61,7 +61,7 @@ Why parallel: Track B keeps you motivated with working apps; Track A slowly make
 - ⬜ **Jupyter / Colab** notebooks
 
 ## A2. Math you actually need (intuition first)
-- ⬜ **Linear algebra:** vectors, dot product, matrices, matrix multiplication, dimensions → *this is what embeddings and attention are*
+- ✅ **Linear algebra:** vectors, dot product, matrices, matrix multiplication, dimensions → *this is what embeddings and attention are*
 - ⬜ **Calculus:** derivatives, gradients, chain rule → *this is how models learn (backpropagation)*
 - ⬜ **Probability & statistics:** probability distributions, softmax, mean/variance, sampling, Bayes' rule → *this is how models pick the next token*
 - ⬜ Mini-project: implement softmax, dot-product similarity and a gradient-descent line fit in NumPy
@@ -349,4 +349,5 @@ Skip: all ⭐ items, P6, P11, P13, P16, P23, P34, AG5, and ⭐ JS side-by-sides.
 - [x] EH eval harness (quiz 4/4, extractor 1/10 → 10/10)
 - [x] A1 Pandas + Matplotlib (quiz 3/3)
 - [x] Plan change: AI-only focus; "Design it" step added to the loop; P36 AWS moved to Week 8
-- [ ] **Next up (Week 2):** A2 linear algebra
+- [x] A2 linear algebra with pictures (quiz 3/3) — Week 2 done
+- [ ] **Next up (Week 3):** P4 prompt engineering lab (scored with EH) · P5 cloud API + provider switch · A2 calculus
